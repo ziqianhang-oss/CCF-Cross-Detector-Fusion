@@ -2,7 +2,7 @@
 
 Official project repository for the manuscript:
 
-**CCF: Complementarity-Driven Cross-Detector Fusion from Surface to Array Manufacturing Inspection**
+**CCF: Complementarity-Driven Cross-Detector Fusion for Defect Detection in Electronics Manufacturing**
 
 > This repository currently serves as the project landing page. The source code and reproducibility materials are being prepared and will be released progressively.
 
@@ -18,7 +18,7 @@ Instead of treating every detector as an interchangeable voting source, CCF view
 
 ## Motivation: inspection changes, and failure modes change with it
 
-Automated optical inspection covers a broad range of electronic-manufacturing targets. Inspection may begin with exposed glass surfaces, continue through structured package substrates, and extend to densely patterned core arrays. This progression changes more than the visual appearance of defects.
+Automated optical inspection spans a broad range of electronic-manufacturing targets, including exposed glass surfaces, structured package substrates, and densely patterned core arrays. These are distinct inspection regimes rather than consecutive stages of a single product line. Moving across them changes more than the visual appearance of defects.
 
 Defect salience and characteristic scale may decrease, repetitive background structures may become more dominant, and imaging resolution or illumination may vary across production conditions. Elongated surface damage, pattern-like substrate defects, and sparse anomalies in dense arrays therefore impose different requirements on localization, feature representation, and confidence estimation.
 
@@ -88,17 +88,25 @@ CCF is guided by the following design goals:
 - **Deployment-conscious:** keep offline selection separate from the online inference path.
 - **Reproducible:** retain configuration, split, seed, and provenance information needed for later verification.
 
-## Experimental scope
+## Experimental scope and dataset provenance
 
 The study covers three representative electronic-manufacturing inspection regimes:
 
-| Inspection regime | Dataset used in the study | Representative challenge |
-|---|---|---|
-| Exposed glass-surface inspection | SSGD | elongated and shape-sensitive surface defects |
-| Structured package-substrate inspection | CPS2D public subset | defect/background similarity in repetitive substrate structures |
-| Dense OLED core-array inspection | OA-DET | small, sparse, and condition-dependent defects in highly regular arrays |
+| Inspection regime | Dataset used in the study | Availability | Representative challenge |
+|---|---|---|---|
+| Exposed glass-surface inspection | **SSGD (public)** | [ICASSP 2023 paper](https://doi.org/10.1109/ICASSP49357.2023.10096682) · [official repository](https://github.com/VincentHancoder/SSGD) | elongated and shape-sensitive surface defects |
+| Structured package-substrate inspection | **CPS2D subset (public)** | [ICCV 2025 paper](https://openaccess.thecvf.com/content/ICCV2025/html/Yu_Anomaly_Detection_of_Integrated_Circuits_Package_Substrates_Using_the_Large_ICCV_2025_paper.html) · [official repository](https://github.com/Bingyang0410/CPS2D-AD) | defect/background similarity in repetitive substrate structures |
+| Dense OLED core-array inspection | **OA-DET (release planned)** | dataset documentation and release materials are being prepared | small, sparse, and condition-dependent defects in highly regular arrays |
 
 The three regimes are used to examine whether the underlying complementarity argument remains meaningful as defect appearance, target scale, structural background, and imaging conditions change. They are not presented as consecutive stages of one product line, but as representative inspection regimes with progressively different visual structures.
+
+SSGD was introduced in *SSGD: A Smartphone Screen Glass Dataset for Defect Detection* at ICASSP 2023. It provides 2,504 annotated screen-glass images spanning seven defect categories. This project uses the public dataset made available by its authors and refers readers to the original repository for access conditions and the authors' recommended evaluation guidance.
+
+CPS2D-AD was introduced in *Anomaly Detection of Integrated Circuits Package Substrates Using the Large Vision Model SAIC: Dataset Construction, Methodology, and Application* at ICCV 2025. To keep the manuscript terminology consistent with the material actually available for this study, **CPS2D** denotes only the public subset obtained through the authors' repository; it does not imply use of every sample described for the complete CPS2D-AD collection.
+
+OA-DET is the OLED-array inspection dataset used in this work. Its public release is planned. The release package is expected to include a dataset card, class definitions, acquisition-condition notes, annotation and split documentation, integrity checks, and redistribution terms. The exact release scope and timing will be announced after the associated documentation and permissions have been finalized.
+
+The external datasets remain governed by their original licenses and access conditions. This repository does not redistribute SSGD or CPS2D-AD; the links above point to the respective authors' project pages.
 
 Dataset access, preprocessing, split construction, and redistribution information will be documented separately in the formal reproducibility release.
 
@@ -161,6 +169,7 @@ The exact release contents may depend on dataset, detector, and pretrained-weigh
 | Evaluation and diagnostic scripts | In preparation |
 | Locked configurations and reproducibility receipts | In preparation |
 | Checkpoints or download instructions | Under redistribution review |
+| OA-DET dataset card and release information | In preparation |
 
 ## Code and reproducibility
 
@@ -169,4 +178,3 @@ Code and reproducibility materials will be released progressively. Until those m
 ## Citation
 
 Citation information will be added upon publication.
-
