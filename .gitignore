@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments and local configuration
+.env
+.env.*
+.venv/
+venv/
+env/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Experiment outputs
+runs/
+results/
+logs/
+wandb/
+tensorboard/
+
+# Local datasets and generated caches
+data/
+datasets/
+dataset/
+cache/
+*.cache
+
+# Model artifacts: publish approved files through a release or documented link
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.trt
+
+# Archives and temporary files
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.tmp
+*.bak
+*~
+
