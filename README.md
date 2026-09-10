@@ -4,7 +4,9 @@ Official project repository for the manuscript:
 
 **CCF: Complementarity-Driven Cross-Detector Fusion for Defect Detection in Electronics Manufacturing**
 
-> This repository currently serves as the public project page. Code, configurations, and reproducibility materials are being prepared for a staged release.
+> **Project preview.** A runnable educational demo and a measured validation-grid visualization are available below. The research implementation and reproducibility materials are planned for release upon publication. OA-DET release also requires data-sharing authorization.
+
+[Quick start](#quick-start) · [Framework](#framework) · [Validation-grid example](#validation-grid-example) · [Datasets](#experimental-scope-and-data-provenance) · [Release status](#release-status)
 
 ## Overview
 
@@ -12,7 +14,23 @@ Automated optical inspection in electronics manufacturing spans markedly differe
 
 This creates an important practical pattern: detector rankings vary across inspection regimes, and their failure sets overlap only partially. A detector that is weaker on aggregate can still recover a valuable subset of defects missed by a stronger model. The reverse contribution is not necessarily equal. Complementarity is therefore **pair-specific, class-conditional, and directional**, rather than a symmetric voting relationship.
 
-CCF addresses this setting as a post-training fusion problem. It preserves the reliable output of a designated main detector and selectively admits validated residual evidence from a heterogeneous auxiliary source. The goal is controlled missed-defect recovery—not indiscriminate prediction aggregation.
+CCF addresses this setting as a post-training fusion problem. An all-class main detector provides the primary predictions, and a complementary auxiliary detector supplies additional candidates. Fusion acts within a selected target-class scope, balancing missed-detection recovery against false-positive burden. Main predictions outside that scope retain their original boxes, classes, and scores.
+
+The practical motivation is straightforward: an inspection system may already have a capable detector, yet still miss a particular type of defect. A second model can provide useful evidence for that class without replacing the entire detector. Whether the addition is worthwhile depends on the misses it recovers, the false alarms it introduces, and the cost of running the pair.
+
+## Quick start
+
+The educational demo runs on Python 3.10 or newer, with no additional packages, GPU, model downloads, or datasets:
+
+```bash
+git clone https://github.com/ziqianhang-oss/CCF-Cross-Detector-Fusion.git
+cd CCF-Cross-Detector-Fusion
+python demos/ccf_demo.py
+```
+
+It processes a small, explicitly fictional pair of detector outputs and prints the retained predictions. It illustrates target-class gating, auxiliary class mapping, source-aware score processing, deterministic class-wise NMS, a target quota, and preservation of non-target main predictions.
+
+See the [demo guide](demos/README.md) for the input format, expected behavior, and limitations. Its hand-chosen settings are teaching examples, not the configurations used for the manuscript's experiments.
 
 ## Inspection regimes
 
@@ -69,7 +87,45 @@ The framework separates development-time selection from test-time inference:
 4. **Protected inference.** Reliable non-target predictions follow the main stream unchanged.
 5. **Controlled target recovery.** Only target-class candidates enter source-aware ranking, screening, and target-restricted suppression before semantic merging.
 
-The detailed objective, search space, parameterization, and dataset-specific configurations are intentionally reserved for the manuscript and reproducibility package.
+The manuscript calls its validation selection procedure **Validation-guided Target-Recovery Objective Search (V-TROS)**. It evaluates a finite set of configurations, balances target recovery with false-positive burden and output size, and fixes the chosen configuration for testing. A finite search establishes the best candidate within the evaluated set; it does not establish a global optimum over all possible configurations.
+
+The common core processes target candidates through source-specific score transformations and class-wise suppression with a quota. These transformed scores express ranking priorities, not calibrated probabilities of correctness. Non-target main predictions bypass that processing. The complete study also considers additional target-stream reliability processing for the array-inspection setting; the educational demo implements only the common core.
+
+The primary experiments' operating configurations, fitted reliability models, candidate streams, and result tables are reserved for the research release. The exploratory figures below retain their own historical parameter annotations; those settings are not the manuscript's primary comparison configurations.
+
+## Validation-grid example
+
+<p align="center">
+  <img src="assets/measured_exploratory_surfaces_900dpi.png" width="100%" alt="Original exploratory measured validation surfaces for SSGD, CPS2D, and OA-DET; each profiles 840 configurations into 35 displayed nodes">
+</p>
+
+*Original exploratory validation surfaces for SSGD, CPS2D, and OA-DET. Each panel profiles 840 evaluated configurations into 35 displayed nodes by maximizing over auxiliary gain and target quota. Height is the validation-objective difference relative to the main detector. Stars mark configurations selected within these historical grids, not the operating points of the current manuscript.*
+
+The original figure is available as a [900 dpi PNG](assets/measured_exploratory_surfaces_900dpi.png) and a [vector PDF](assets/measured_exploratory_surfaces.pdf). Its numerical annotations are retained unchanged. These exploratory grids are **not the configurations used for the manuscript's primary comparisons**, and the selected points do not establish optimality of the manuscript's operating points. The surfaces summarize finite searches rather than a chronological optimization trajectory.
+
+The [case study](demos/vtros_case/README.md) also provides a normalized, reproducible visualization of a separate measured SSGD slice. That later slice fixes the non-plotted parameters and evaluates 840 distinct two-dimensional coordinates; it is different from the 35-node max-projected surfaces above.
+
+<details>
+<summary>View the normalized, reproducible example</summary>
+
+<p align="center">
+  <img src="demos/vtros_case/validation_landscape.png" width="85%" alt="Separate measured SSGD slice with 840 evaluated nodes and normalized axes">
+</p>
+
+All 840 nodes are measured. Axes and objective differences are normalized; the surface connects evaluated nodes without synthesizing additional responses.
+
+</details>
+
+The measured grids and the fictional detector boxes in the quick-start demo are distinct materials. Running the demo does not regenerate either measured validation grid.
+
+To regenerate the normalized single-surface example:
+
+```bash
+python -m pip install -r demos/vtros_case/requirements.txt
+python demos/vtros_case/plot.py
+```
+
+The script creates a 900 dpi PNG and a vector PDF. See the case-study guide for the optional Times New Roman font setting.
 
 ## Method principles
 
@@ -116,15 +172,15 @@ The datasets represent different inspection regimes; they are not presented as c
 
 ### SSGD
 
-SSGD was introduced in *SSGD: A Smartphone Screen Glass Dataset for Defect Detection* at ICASSP 2023. The public dataset contains 2,504 annotated screen-glass images spanning seven defect categories. This project follows the dataset released by its authors and refers users to the official repository for access terms and source documentation.
+SSGD was introduced in *SSGD: A Smartphone Screen Glass Dataset for Defect Detection* at ICASSP 2023. The study uses the LB101 and LB201 screen-glass data. Refer to the authors' official repository for access terms and source documentation.
 
 ### CPS2D
 
-CPS2D-AD was introduced in *Anomaly Detection of Integrated Circuits Package Substrates Using the Large Vision Model SAIC: Dataset Construction, Methodology, and Application* at ICCV 2025. In this project, **CPS2D** refers specifically to the public subset distributed through the authors' repository; it does not imply access to every sample described for the complete collection.
+CPS2D-AD was introduced in *Anomaly Detection of Integrated Circuits Package Substrates Using the Large Vision Model SAIC: Dataset Construction, Methodology, and Application* at ICCV 2025. In this project, **CPS2D** refers specifically to the public ceramic package-substrate subset distributed through the authors' repository; it does not imply access to every sample described for the complete collection.
 
 ### OA-DET
 
-OA-DET is the dense OLED-array defect dataset used in this study. Its images and annotations are not yet public. A future release is planned to include a dataset card, class definitions, acquisition-condition notes, annotation and split documentation, integrity checks, and applicable access or redistribution terms. The final release scope and schedule will be announced after the associated documentation and permissions are complete.
+OA-DET is the organic light-emitting diode (OLED) array defect dataset used in this study. Its images and annotations are not currently public. Release is planned upon publication, subject to completion of data-sharing authorization with the industrial data provider. Planned materials include class definitions, horizontal bounding-box annotations, acquisition-condition notes, split documentation, integrity checks, and access terms. Availability will be announced here after authorization is complete.
 
 External datasets remain subject to their original licenses and access conditions. This repository does not redistribute SSGD or CPS2D-AD; the links above point to the respective authors' project pages.
 
@@ -147,14 +203,17 @@ CCF is not proposed as a replacement for detector training, task-specific archit
 - project motivation and scope;
 - inspection-regime and conceptual workflow figures;
 - public-dataset provenance and source links;
-- current release-status information.
+- current release-status information;
+- a dependency-free educational CCF demo with English comments;
+- a normalized measured validation-grid case and reproducible plotting script;
+- the original measured three-panel figure, displayed directly on this page.
 
 ### Planned method release
 
 - modular CCF inference implementation;
 - validation-only configuration-selection workflow;
 - environment and dependency specifications;
-- example configurations and a minimal end-to-end demonstration.
+- research configurations and detector-to-evaluation examples.
 
 ### Planned reproducibility release
 
@@ -173,16 +232,40 @@ Release contents remain subject to dataset, detector, and pretrained-weight redi
 |---|---|
 | Project overview and research scope | Available |
 | Public-dataset references | Available |
-| CCF inference implementation | In preparation |
+| Educational common-core demo | Available; fictional inputs and teaching settings |
+| Measured validation-grid visualization | Available; original exploratory surfaces and a separate normalized case |
+| Research CCF inference implementation | Planned upon publication |
 | Configuration-selection workflow | In preparation |
 | Evaluation and diagnostic scripts | In preparation |
 | Locked configurations and reproducibility receipts | In preparation |
 | Checkpoints or download instructions | Under redistribution review |
-| OA-DET dataset card and release information | Planned |
+| OA-DET data and documentation | Planned upon publication, subject to data-sharing authorization |
 
 ## Code and reproducibility
 
-Code and reproducibility materials will be released progressively. Until they are published, this repository should be treated as a project description rather than a complete software distribution.
+The full research code and reproducibility materials are planned for release upon publication. The preview demo is independently runnable, but it is not the complete research implementation and does not reproduce the paper's tables. No study checkpoints, raw validation candidates, private annotations, or primary-comparison operating configuration files are included in this preview. The original measured figure retains its historical settings and annotations.
+
+## Repository guide
+
+```text
+CCF-Cross-Detector-Fusion/
+├── README.md
+├── assets/                    # Inspection, framework, and measured surface figures
+└── demos/
+    ├── README.md              # Educational demo guide
+    ├── ccf_demo.py            # Standalone common-core example
+    └── vtros_case/            # Validation visualization examples
+        ├── README.md
+        ├── grid_normalized.csv
+        ├── plot.py
+        ├── requirements.txt
+        ├── validation_landscape.png
+        └── validation_landscape.pdf
+```
+
+## Questions and feedback
+
+Please use [GitHub Issues](https://github.com/ziqianhang-oss/CCF-Cross-Detector-Fusion/issues) for questions about the preview or reports of reproducibility problems with the demo. Include your Python version, the command you ran, and the error message. Do not attach private production images or credentials. Questions about SSGD and CPS2D access should be directed to their original providers.
 
 ## Citation
 
