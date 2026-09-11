@@ -268,7 +268,7 @@ CCF-Cross-Detector-Fusion/
 | Member | GitHub |
 |---|---|
 | <a href="https://github.com/ziqianhang-oss"><img src="https://github.com/ziqianhang-oss.png?size=96" width="48" height="48" alt="ziqianhang-oss avatar"></a> **ziqianhang-oss** | [@ziqianhang-oss](https://github.com/ziqianhang-oss) |
-| <a href="https://github.com/EntropyG"><img src="https://github.com/EntropyG.png?size=96" width="48" height="48" alt="Shengqi Gao avatar"></a> **Shengqi Gao** | [@EntropyG](https://github.com/EntropyG) |
+| <a href="https://github.com/EntropyG"><img src="https://github.com/EntropyG.png?size=96" width="48" height="48" alt="EntropyG avatar"></a> **EntropyG** | [@EntropyG](https://github.com/EntropyG) |
 
 ## Questions and feedback
 
