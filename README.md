@@ -263,6 +263,13 @@ CCF-Cross-Detector-Fusion/
         └── validation_landscape.pdf
 ```
 
+## Team / Contributors
+
+| Member | GitHub |
+|---|---|
+| <a href="https://github.com/ziqianhang-oss"><img src="https://github.com/ziqianhang-oss.png?size=96" width="48" height="48" alt="ziqianhang-oss avatar"></a> **ziqianhang-oss** | [@ziqianhang-oss](https://github.com/ziqianhang-oss) |
+| <a href="https://github.com/EntropyG"><img src="https://github.com/EntropyG.png?size=96" width="48" height="48" alt="Shengqi Gao avatar"></a> **Shengqi Gao** | [@EntropyG](https://github.com/EntropyG) |
+
 ## Questions and feedback
 
 Please use [GitHub Issues](https://github.com/ziqianhang-oss/CCF-Cross-Detector-Fusion/issues) for questions about the preview or reports of reproducibility problems with the demo. Include your Python version, the command you ran, and the error message. Do not attach private production images or credentials. Questions about SSGD and CPS2D access should be directed to their original providers.
