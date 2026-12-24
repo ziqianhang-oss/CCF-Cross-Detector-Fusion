@@ -30,7 +30,7 @@ def main() -> None:
     plt.rcParams.update({
         "font.family": family,
         "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
-        "mathtext.fontset": "stix", "font.size": 10, "pdf.fonttype": 42,
+        "mathtext.fontset": "stix", "font.size": 10,
     })
     rows = np.genfromtxt(root / "grid_normalized.csv", delimiter=",", names=True)
     xs = np.unique(rows["nms_position"])
@@ -80,10 +80,9 @@ def main() -> None:
         Line2D([], [], color="#9CA8B5", linewidth=3, label="Main reference (zero)"),
     ], loc="lower center", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.018))
     fig.subplots_adjust(left=0.025, right=0.91, bottom=0.14, top=0.98)
-    for suffix in ("png", "pdf"):
-        path = root / f"validation_landscape.{suffix}"
-        fig.savefig(path, dpi=900, bbox_inches="tight", pad_inches=0.035)
-        print(path)
+    path = root / "validation_landscape.png"
+    fig.savefig(path, dpi=900, bbox_inches="tight", pad_inches=0.035)
+    print(path)
     plt.close(fig)
 
 

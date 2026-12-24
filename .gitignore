@@ -41,6 +41,9 @@ cache/
 *.engine
 *.trt
 
+# Publish figures as PNG only
+*.[pP][dD][fF]
+
 # Archives and temporary files
 *.zip
 *.tar
