@@ -22,8 +22,6 @@
 
 ## Framework
 
-[Figure index](assets/README.md)
-
 ![CCF on SSGD: crack detections from both models enter fusion, while the main detector’s spot detections pass through unchanged.](assets/overview.png)
 
 For selected classes, CCF ranks detections from both models and removes duplicates. It can retain an auxiliary detection even when the main detector misses the defect entirely. For all other classes, the main detector’s boxes, labels, and scores stay unchanged. Neither model needs retraining.
