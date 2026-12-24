@@ -1,5 +1,7 @@
 # CCF fusion demo
 
+[Project figures](../assets/README.md)
+
 Run the example from the repository root with Python 3.10 or later. It uses fictional boxes and requires only the standard library.
 
 ```bash

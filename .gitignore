@@ -1,4 +1,4 @@
-# Python
+# Python caches and extensions
 __pycache__/
 *.py[cod]
 *.so
